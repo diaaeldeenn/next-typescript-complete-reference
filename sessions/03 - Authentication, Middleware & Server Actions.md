@@ -91,6 +91,7 @@ import Credentials from "next-auth/providers/credentials";
 import { jwtDecode } from "jwt-decode";
 
 export const authOptions: NextAuthOptions = {
+  secret: process.env.BETTER_AUTH_SECRET,
   pages: {
     signIn: "/login", // CHANGE THIS: your login page route
   },
@@ -361,7 +362,10 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 export default async function proxy(request: NextRequest) {
-  const token = await getToken({ req: request });
+    const token = await getToken({
+    req: request,
+    secret: process.env.BETTER_AUTH_SECRET,
+  });
   const { pathname } = request.nextUrl;
 
   // CHANGE THIS: pages only guests should see (logged-in users get redirected away)
